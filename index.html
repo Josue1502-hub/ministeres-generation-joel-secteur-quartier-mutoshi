@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGJ Secteur Quartier Mutoshi - Enseignement & Louange</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>MGJ Mutoshi<span>TV</span></h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#accueil" class="active">Accueil</a></li>
+                    <li><a href="#direct">En Direct</a></li>
+                    <li><a href="#emissions">Émissions</a></li>
+                    <li><a href="#enseignements">Enseignements</a></li>
+                    <li><a href="#programme">Programme</a></li>
+                    <li><a href="#donation">Donation</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-search"><i class="fas fa-search"></i></button>
+                <button class="btn-donate" onclick="scrollToDonation()">
+                    <i class="fas fa-heart"></i> Donner
+                </button>
+                <button class="btn-live" onclick="scrollToLive()">
+                    <i class="fas fa-circle"></i> EN DIRECT
+                </button>
+                <button class="btn-admin" onclick="openAdminPanel()">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <div class="live-badge">
+                <span class="pulse"></span> EN DIRECT
+            </div>
+            <h2>Bienvenue sur MGJ Mutoshi TV</h2>
+            <p>Votre source d'enseignement biblique et de louange - Secteur Quartier Mutoshi</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToLive()">
+                    <i class="fas fa-play"></i> Regarder en Direct
+                </button>
+                <button class="btn-secondary" onclick="scrollToDonation()">
+                    <i class="fas fa-heart"></i> Faire un Don
+                </button>
+            </div>
+        </div>
+        <div class="hero-video">
+            <div class="video-container">
+                <div class="video-placeholder" onclick="scrollToLive()">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Cliquez pour regarder le direct</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Streaming en Direct YouTube -->
+    <section id="direct" class="section live-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-broadcast-tower"></i> Regarder en Direct</h2>
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    <span id="liveStatusText">Vérification du direct...</span>
+                </div>
+            </div>
+            
+            <div class="live-player-container">
+                <div class="main-player">
+                    <div class="youtube-player-wrapper">
+                        <div id="youtube-player"></div>
+                        <div class="player-overlay" id="playerOverlay">
+                            <div class="overlay-content">
+                                <i class="fas fa-play-circle"></i>
+                                <h3>Regarder le Direct</h3>
+                                <p>Cliquez pour lancer la diffusion en direct</p>
+                                <button class="btn-play-live" onclick="startLiveStream()">
+                                    <i class="fas fa-play"></i> Lancer le Direct
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="player-controls">
+                        <div class="control-left">
+                            <button class="control-btn" onclick="togglePlay()" id="playPauseBtn">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                            <button class="control-btn" onclick="toggleMute()" id="muteBtn">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="100" onchange="setVolume(this.value)">
+                        </div>
+                        <div class="control-center">
+                            <span class="now-playing">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <span id="currentProgramTitle">Diffusion en Direct</span>
+                            </span>
+                        </div>
+                        <div class="control-right">
+                            <button class="control-btn" onclick="toggleFullscreen()">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button class="control-btn" onclick="openInYouTube()">
+                                <i class="fab fa-youtube"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="live-sidebar">
+                    <div class="sidebar-tabs">
+                        <button class="tab-btn active" onclick="switchTab('chat')">
+                            <i class="fas fa-comments"></i> Chat
+                        </button>
+                        <button class="tab-btn" onclick="switchTab('info')">
+                            <i class="fas fa-info-circle"></i> Infos
+                        </button>
+                        <button class="tab-btn" onclick="switchTab('program')">
+                            <i class="fas fa-calendar"></i> Programme
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content active" id="chatTab">
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="chat-message">
+                                    <span class="chat-user">Modérateur</span>
+                                    <span class="chat-text">Bienvenue sur MGJ Mutoshi TV ! Que Dieu vous bénisse 🙏</span>
+                                </div>
+                            </div>
+                            <div class="chat-input-container">
+                                <input type="text" id="chatInput" placeholder="Écrivez un message..." onkeypress="handleChatKeyPress(event)">
+                                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="infoTab">
+                        <div class="info-content">
+                            <div class="stream-info">
+                                <h4>À propos de cette diffusion</h4>
+                                <p id="streamDescription">Rejoignez-nous pour un moment de louange et d'enseignement biblique.</p>
+                                <div class="stream-stats">
+                                    <div class="stat">
+                                        <i class="fas fa-eye"></i>
+                                        <span id="viewerCount">0</span>
+                                        <small>spectateurs</small>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        <span id="likeCount">0</span>
+                                        <small>likes</small>
+                                    </div>
+                                    <div class="stat">
+                                        <i class="fas fa-clock"></i>
+                                        <span id="streamDuration">00:00</span>
+                                        <small>durée</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="channel-info">
+                                <img src="https://via.placeholder.com/60x60" alt="Channel" id="channelAvatar">
+                                <div>
+                                    <h5 id="channelName">MGJ Mutoshi TV</h5>
+                                    <p id="subscriberCount">0 abonnés</p>
+                                </div>
+                                <a href="#" class="btn-subscribe" id="subscribeBtn" target="_blank">
+                                    <i class="fab fa-youtube"></i> S'abonner
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="programTab">
+                        <div class="program-content">
+                            <h4>Programme de la semaine</h4>
+                            <div class="mini-schedule" id="miniSchedule">
+                                <!-- Chargé dynamiquement -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alternative-players">
+                <h4>Autres moyens de regarder :</h4>
+                <div class="player-options">
+                    <a href="#" class="player-option" id="youtubeDirectLink" target="_blank">
+                        <i class="fab fa-youtube"></i>
+                        <span>YouTube</span>
+                    </a>
+                    <a href="#" class="player-option" onclick="openPopupPlayer()">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Fenêtre Pop-up</span>
+                    </a>
+                    <a href="#" class="player-option" onclick="copyStreamLink()">
+                        <i class="fas fa-link"></i>
+                        <span>Copier le lien</span>
+                    </a>
+                    <a href="#" class="player-option" onclick="shareStream()">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Partager</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barre de Programme Actuel -->
+    <section class="program-bar">
+        <div class="container">
+            <div class="program-now">
+                <span class="label">Maintenant:</span>
+                <span class="title" id="programNowTitle">Chargement...</span>
+            </div>
+            <div class="program-next">
+                <span class="label">Prochain:</span>
+                <span class="title" id="programNextTitle">Chargement...</span>
+            </div>
+            <a href="#programme" class="see-all">Voir le programme complet <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Section Donation -->
+    <section id="donation" class="section donation-section">
+        <div class="container">
+            <div class="section-header centered">
+                <h2><i class="fas fa-heart"></i> Soutenez Notre Ministère</h2>
+                <p class="section-subtitle">Votre générosité nous permet de continuer à répandre la Parole de Dieu</p>
+            </div>
+            
+            <div class="donation-container">
+                <div class="donation-info">
+                    <div class="donation-card info-card">
+                        <div class="card-icon">
+                            <i class="fas fa-church"></i>
+                        </div>
+                        <h3>Pourquoi Donner ?</h3>
+                        <ul class="donation-reasons">
+                            <li><i class="fas fa-check"></i> Soutenir les émissions en direct</li>
+                            <li><i class="fas fa-check"></i> Aider les personnes dans le besoin</li>
+                            <li><i class="fas fa-check"></i> Développer notre ministère</li>
+                            <li><i class="fas fa-check"></i> Équipements techniques</li>
+                            <li><i class="fas fa-check"></i> Formation des ouvriers</li>
+                        </ul>
+                        <div class="bible-verse">
+                            <i class="fas fa-quote-left"></i>
+                            <p>"Donnez, et il vous sera donné: on versera dans votre sein une bonne mesure, serrée, secouée et qui déborde."</p>
+                            <span>- Luc 6:38</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="donation-form-container">
+                    <div class="donation-card form-card">
+                        <h3><i class="fas fa-hand-holding-heart"></i> Faire un Don</h3>
+                        
+                        <!-- Montants prédéfinis -->
+                        <div class="amount-selector">
+                            <label>Choisissez un montant (USD)</label>
+                            <div class="amount-buttons">
+                                <button class="amount-btn" data-amount="5">$5</button>
+                                <button class="amount-btn" data-amount="10">$10</button>
+                                <button class="amount-btn" data-amount="25">$25</button>
+                                <button class="amount-btn active" data-amount="50">$50</button>
+                                <button class="amount-btn" data-amount="100">$100</button>
+                                <button class="amount-btn" data-amount="custom">Autre</button>
+                            </div>
+                            <div class="custom-amount" id="customAmountContainer" style="display: none;">
+                                <input type="number" id="customAmount" placeholder="Entrez le montant" min="1">
+                            </div>
+                        </div>
+                        
+                        <!-- Type de don -->
+                        <div class="donation-type">
+                            <label>Type de don</label>
+                            <div class="type-buttons">
+                                <button class="type-btn active" data-type="once">
+                                    <i class="fas fa-gift"></i> Don unique
+                                </button>
+                                <button class="type-btn" data-type="monthly">
+                                    <i class="fas fa-sync"></i> Mensuel
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Informations du donateur -->
+                        <div class="donor-info">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Prénom</label>
+                                    <input type="text" id="donorFirstName" placeholder="Votre prénom">
+                                </div>
+                                <div class="form-group">
+                                    <label>Nom</label>
+                                    <input type="text" id="donorLastName" placeholder="Votre nom">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="donorEmail" placeholder="votre@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Téléphone</label>
+                                <input type="tel" id="donorPhone" placeholder="+243 ...">
+                            </div>
+                            <div class="form-group">
+                                <label>Message (optionnel)</label>
+                                <textarea id="donorMessage" placeholder="Votre message ou intention de prière..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Méthodes de paiement -->
+                        <div class="payment-methods">
+                            <label>Méthode de paiement</label>
+                            <div class="payment-options">
+                                <button class="payment-btn active" data-method="mobile">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>Mobile Money</span>
+                                </button>
+                                <button class="payment-btn" data-method="bank">
+                                    <i class="fas fa-university"></i>
+                                    <span>Virement</span>
+                                </button>
+                                <button class="payment-btn" data-method="cash">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>Espèces</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Détails Mobile Money -->
+                        <div class="payment-details" id="mobileDetails">
+                            <div class="mobile-money-options">
+                                <button class="mobile-option active" data-provider="mpesa">
+                                    <span class="provider-name">M-Pesa</span>
+                                </button>
+                                <button class="mobile-option" data-provider="airtel">
+                                    <span class="provider-name">Airtel Money</span>
+                                </button>
+                                <button class="mobile-option" data-provider="orange">
+                                    <span class="provider-name">Orange Money</span>
+                                </button>
+                            </div>
+                            <div class="mobile-instructions">
+                                <p><strong>Numéro à utiliser:</strong></p>
+                                <div class="phone-number">
+                                    <span id="paymentPhone">+243 97 51 11 541</span>
+                                    <button onclick="copyPhoneNumber()" class="copy-btn">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                                <p class="instruction-text">Envoyez le montant à ce numéro, puis cliquez sur "Confirmer le don"</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Détails Virement -->
+                        <div class="payment-details" id="bankDetails" style="display: none;">
+                            <div class="bank-info">
+                                <p><strong>Informations bancaires:</strong></p>
+                                <div class="bank-detail">
+                                    <span class="label">Banque:</span>
+                                    <span class="value">Rawbank</span>
+                                </div>
+                                <div class="bank-detail">
+                                    <span class="label">Compte:</span>
+                                    <span class="value">XXXX-XXXX-XXXX</span>
+                                </div>
+                                <div class="bank-detail">
+                                    <span class="label">Titulaire:</span>
+                                    <span class="value">MGJ Secteur Mutoshi</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Détails Espèces -->
+                        <div class="payment-details" id="cashDetails" style="display: none;">
+                            <div class="cash-info">
+                                <p><strong>Remise en main propre:</strong></p>
+                                <p>Vous pouvez remettre votre don en espèces lors de nos cultes ou contacter:</p>
+                                <p class="contact-person">
+                                    <i class="fas fa-user"></i> Secrétariat MGJ Mutoshi<br>
+                                    <i class="fas fa-phone"></i> +243 97 51 11 541
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-donate-submit" onclick="submitDonation()">
+                            <i class="fas fa-heart"></i> Confirmer le Don
+                        </button>
+                        
+                        <p class="donation-note">
+                            <i class="fas fa-lock"></i> Vos informations sont sécurisées et confidentielles
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistiques des dons -->
+            <div class="donation-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-number" id="totalDonors">0</div>
+                    <div class="stat-label">Donateurs ce mois</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <div class="stat-number" id="totalDonations">$0</div>
+                    <div class="stat-label">Collectés ce mois</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bullseye"></i>
+                    <div class="stat-number" id="donationGoal">75%</div>
+                    <div class="stat-label">Objectif atteint</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-praying-hands"></i>
+                    <div class="stat-number" id="prayerRequests">0</div>
+                    <div class="stat-label">Intentions de prière</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Replay / Dernières Vidéos -->
+    <section id="emissions" class="section emissions">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dernières Diffusions (Replay)</h2>
+                <a href="#" class="voir-plus" id="viewAllVideos">Voir tout <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="video-grid" id="replayGrid">
+                <div class="video-card skeleton">
+                    <div class="video-thumbnail skeleton-box"></div>
+                    <div class="video-info">
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                </div>
+                <div class="video-card skeleton">
+                    <div class="video-thumbnail skeleton-box"></div>
+                    <div class="video-info">
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                </div>
+                <div class="video-card skeleton">
+                    <div class="video-thumbnail skeleton-box"></div>
+                    <div class="video-info">
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                </div>
+                <div class="video-card skeleton">
+                    <div class="video-thumbnail skeleton-box"></div>
+                    <div class="video-info">
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Enseignements -->
+    <section id="enseignements" class="section enseignements bg-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2>Enseignements Bibliques</h2>
+                <a href="#" class="voir-plus">Voir tout <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="teachings-grid">
+                <div class="teaching-card featured">
+                    <div class="teaching-image">
+                        <img src="https://via.placeholder.com/600x400/e94560/ffffff?text=Enseignement" alt="Enseignement">
+                        <div class="play-overlay large">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="teaching-content">
+                        <span class="badge">Nouveau</span>
+                        <h3>Marcher dans la Victoire</h3>
+                        <p>Découvrez comment vivre une vie chrétienne victorieuse au quotidien.</p>
+                        <div class="teacher">
+                            <img src="https://via.placeholder.com/50x50" alt="Pasteur">
+                            <span>MGJ Secteur Mutoshi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="teaching-list">
+                    <div class="teaching-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/120x80/16213e/ffffff?text=1" alt="Cours">
+                        </div>
+                        <div class="item-info">
+                            <h4>60 Minutes avec Jésus</h4>
+                            <p>Tous les Mardis</p>
+                        </div>
+                    </div>
+                    <div class="teaching-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/120x80/0f3460/ffffff?text=2" alt="Cours">
+                        </div>
+                        <div class="item-info">
+                            <h4>Culte de Délivrance</h4>
+                            <p>Mercredi & Vendredi</p>
+                        </div>
+                    </div>
+                    <div class="teaching-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/120x80/1a1a2e/ffffff?text=3" alt="Cours">
+                        </div>
+                        <div class="item-info">
+                            <h4>Femmes Dynamiques</h4>
+                            <p>Tous les Samedis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Louange -->
+    <section id="louange" class="section louange">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-music"></i> Louange & Adoration</h2>
+                <a href="#" class="voir-plus">Voir tout <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="music-slider">
+                <div class="music-card">
+                    <div class="music-cover">
+                        <img src="https://via.placeholder.com/250x250/e94560/ffffff?text=♪" alt="Album">
+                        <button class="play-btn"><i class="fas fa-play"></i></button>
+                    </div>
+                    <h4>Glorieux</h4>
+                    <p>Chorale MGJ</p>
+                </div>
+                <div class="music-card">
+                    <div class="music-cover">
+                        <img src="https://via.placeholder.com/250x250/16213e/ffffff?text=♪" alt="Album">
+                        <button class="play-btn"><i class="fas fa-play"></i></button>
+                    </div>
+                    <h4>Je M'abandonne</h4>
+                    <p>Groupe de Louange</p>
+                </div>
+                <div class="music-card">
+                    <div class="music-cover">
+                        <img src="https://via.placeholder.com/250x250/0f3460/ffffff?text=♪" alt="Album">
+                        <button class="play-btn"><i class="fas fa-play"></i></button>
+                    </div>
+                    <h4>Saint Esprit</h4>
+                    <p>Adoration Live</p>
+                </div>
+                <div class="music-card">
+                    <div class="music-cover">
+                        <img src="https://via.placeholder.com/250x250/1a1a2e/ffffff?text=♪" alt="Album">
+                        <button class="play-btn"><i class="fas fa-play"></i></button>
+                    </div>
+                    <h4>Éternel Amour</h4>
+                    <p>Worship MGJ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Programme TV Complet -->
+    <section id="programme" class="section programme bg-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-alt"></i> Programme Hebdomadaire</h2>
+            </div>
+            
+            <div class="weekly-schedule">
+                <div class="schedule-day">
+                    <div class="day-header">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Lundi</span>
+                    </div>
+                    <div class="day-content">
+                        <div class="program-item">
+                            <span class="program-time">15h30 - 19h00</span>
+                            <span class="program-name">Culte Hebdomadaire</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="schedule-day">
+                    <div class="day-header">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Mardi</span>
+                    </div>
+                    <div class="day-content">
+                        <div class="program-item special">
+                            <span class="program-time">Journée</span>
+                            <span class="program-name">60 Minutes avec Jésus Christ</span>
+                            <span class="program-badge">Spécial</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="schedule-day">
+                    <div class="day-header">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Mercredi</span>
+                    </div>
+                    <div class="day-content">
+                        <div class="program-item">
+                            <span class="program-time">Journée</span>
+                            <span class="program-name">Culte de Délivrance</span>
+                        </div>
+                        <div class="program-item">
+                            <span class="program-time">Après-midi</span>
+                            <span class="program-name">Réception Pastorale</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="schedule-day">
+                    <div class="day-header">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Jeudi</span>
+                    </div>
+                    <div class="day-content">
+                        <div class="program-item">
+                            <span class="program-time">15h30 - 19h00</span>
+                            <span class="program-name">Culte Hebdomadaire</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="schedule-day">
+                    <div class="day-header">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Vendredi</span>
+                    </div>
+                    <div class="day-content">
+                        <div class="program-item">
+                            <span class="program-time">Journée</span>
+                            <span class="program-name">Culte de Délivrance</span>
+                        </div>
+                        <div class="program-item">
+                            <span class="program-time">Après-midi</span>
+                            <span class="program-name">Réception Pastorale</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="schedule-day highlight">
+                    <div class="day-header">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Samedi</span>
+                    </div>
+                    <div class="day-content">
+                        <div class="program-item women">
+                            <span class="program-time">08h00 - 12h00</span>
+                            <span class="program-name">Culte des Femmes Dynamiques</span>
+                            <span class="program-badge">Femmes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="schedule-day highlight">
+                    <div class="day-header">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Dimanche</span>
+                    </div>
+                    <div class="day-content">
+                        <div class="program-item main">
+                            <span class="program-time">17h00 - 19h00</span>
+                            <span class="program-name">Culte Francophone</span>
+                            <span class="program-badge">Principal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="schedule-note">
+                <i class="fas fa-info-circle"></i>
+                <p>Les horaires peuvent varier. Suivez-nous sur nos réseaux sociaux pour les mises à jour.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Restez Connectés</h2>
+                    <p>Inscrivez-vous pour recevoir les dernières émissions et enseignements</p>
+                </div>
+                <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                    <input type="email" placeholder="Votre adresse email" required>
+                    <button type="submit">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MGJ Secteur Quartier Mutoshi</h3>
+                    <p>Votre chaîne chrétienne de référence pour la louange, l'enseignement biblique et l'édification spirituelle à Kolwezi.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" id="footerYoutubeLink"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#direct">En Direct</a></li>
+                        <li><a href="#emissions">Émissions</a></li>
+                        <li><a href="#programme">Programme</a></li>
+                        <li><a href="#donation">Donation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Programmes</h4>
+                    <ul>
+                        <li><a href="#">Culte Hebdomadaire</a></li>
+                        <li><a href="#">60 Min avec Jésus</a></li>
+                        <li><a href="#">Culte de Délivrance</a></li>
+                        <li><a href="#">Femmes Dynamiques</a></li>
+                        <li><a href="#">Culte Francophone</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> quartiermutoshimgj@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +243 97 51 11 541</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Kolwezi, RDC</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MGJ Secteur Quartier Mutoshi. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Confidentialité</a>
+                    <a href="#" onclick="openAdminPanel()">Administration</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PANNEAU D'ADMINISTRATION -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-container">
+            <!-- Header Admin -->
+            <div class="admin-header">
+                <div class="admin-logo">
+                    <i class="fas fa-cog"></i>
+                    <h2>Administration MGJ Mutoshi</h2>
+                </div>
+                <button class="admin-close" onclick="closeAdminPanel()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Login Admin -->
+            <div class="admin-login" id="adminLogin">
+                <div class="login-box">
+                    <h3><i class="fas fa-lock"></i> Connexion Administrateur</h3>
+                    <div class="form-group">
+                        <label>Nom d'utilisateur</label>
+                        <input type="text" id="adminUsername" placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="adminPassword" placeholder="••••••••">
+                    </div>
+                    <button class="btn-admin-login" onclick="adminLogin()">
+                        <i class="fas fa-sign-in-alt"></i> Se Connecter
+                    </button>
+                    <p class="login-hint"></p>
+                </div>
+            </div>
+            
+            <!-- Dashboard Admin -->
+            <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+                <!-- Sidebar Admin -->
+                <div class="admin-sidebar">
+                    <nav class="admin-nav">
+                        <a href="#" class="admin-nav-item active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tableau de bord</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" data-section="donations">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <span>Donations</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" data-section="programs">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Programmes</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" data-section="videos">
+                            <i class="fas fa-video"></i>
+                            <span>Vidéos</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" data-section="messages">
+                            <i class="fas fa-envelope"></i>
+                            <span>Messages</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" data-section="subscribers">
+                            <i class="fas fa-users"></i>
+                            <span>Abonnés</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Paramètres</span>
+                        </a>
+                    </nav>
+                    <div class="admin-user">
+                        <img src="https://via.placeholder.com/40x40" alt="Admin">
+                        <div>
+                            <span class="admin-name">Administrateur</span>
+                            <span class="admin-role">Super Admin</span>
+                        </div>
+                        <button onclick="adminLogout()" title="Déconnexion">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Contenu Admin -->
+                <div class="admin-content">
+                    <!-- Section Dashboard -->
+                    <div class="admin-section active" id="section-dashboard">
+                        <h3><i class="fas fa-tachometer-alt"></i> Tableau de Bord</h3>
+                        
+                        <div class="dashboard-stats">
+                            <div class="dash-stat-card">
+                                <div class="stat-icon blue">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="dashTotalDonations">$0</span>
+                                    <span class="stat-label">Total Donations</span>
+                                </div>
+                            </div>
+                            <div class="dash-stat-card">
+                                <div class="stat-icon green">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="dashTotalDonors">0</span>
+                                    <span class="stat-label">Donateurs</span>
+                                </div>
+                            </div>
+                            <div class="dash-stat-card">
+                                <div class="stat-icon orange">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="dashTotalMessages">0</span>
+                                    <span class="stat-label">Messages</span>
+                                </div>
+                            </div>
+                            <div class="dash-stat-card">
+                                <div class="stat-icon purple">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="dashTotalSubscribers">0</span>
+                                    <span class="stat-label">Abonnés Newsletter</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-grid">
+                            <div class="dash-card">
+                                <h4><i class="fas fa-clock"></i> Activités Récentes</h4>
+                                <div class="activity-list" id="recentActivities">
+                                    <div class="activity-item">
+                                        <i class="fas fa-hand-holding-heart"></i>
+                                        <span>Nouveau don de $50 reçu</span>
+                                        <small>Il y a 2 heures</small>
+                                    </div>
+                                    <div class="activity-item">
+                                        <i class="fas fa-user-plus"></i>
+                                        <span>Nouvel abonné newsletter</span>
+                                        <small>Il y a 5 heures</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dash-card">
+                                <h4><i class="fas fa-calendar-check"></i> Programme Aujourd'hui</h4>
+                                <div id="todayProgram">
+                                    <!-- Chargé dynamiquement -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Donations -->
+                    <div class="admin-section" id="section-donations">
+                        <div class="section-header-admin">
+                            <h3><i class="fas fa-hand-holding-heart"></i> Gestion des Donations</h3>
+                            <button class="btn-admin-action" onclick="exportDonations()">
+                                <i class="fas fa-download"></i> Exporter
+                            </button>
+                        </div>
+                        
+                        <div class="donation-summary">
+                            <div class="summary-card">
+                                <span class="summary-label">Ce mois</span>
+                                <span class="summary-value" id="monthlyDonations">$0</span>
+                            </div>
+                            <div class="summary-card">
+                                <span class="summary-label">Cette semaine</span>
+                                <span class="summary-value" id="weeklyDonations">$0</span>
+                            </div>
+                            <div class="summary-card">
+                                <span class="summary-label">Aujourd'hui</span>
+                                <span class="summary-value" id="dailyDonations">$0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="data-table-container">
+                            <div class="table-filters">
+                                <input type="text" placeholder="Rechercher..." id="donationSearch">
+                                <select id="donationFilter">
+                                    <option value="all">Tous les dons</option>
+                                    <option value="pending">En attente</option>
+                                    <option value="confirmed">Confirmés</option>
+                                    <option value="monthly">Mensuels</option>
+                                </select>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Donateur</th>
+                                        <th>Montant</th>
+                                        <th>Méthode</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donationsTable">
+                                    <!-- Chargé dynamiquement -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Programmes -->
+                    <div class="admin-section" id="section-programs">
+                        <div class="section-header-admin">
+                            <h3><i class="fas fa-calendar-alt"></i> Gestion des Programmes</h3>
+                            <button class="btn-admin-action" onclick="openProgramModal()">
+                                <i class="fas fa-plus"></i> Ajouter un programme
+                            </button>
+                        </div>
+                        
+                        <div class="programs-list" id="programsList">
+                            <!-- Chargé dynamiquement -->
+                        </div>
+                    </div>
+                    
+                    <!-- Section Vidéos -->
+                    <div class="admin-section" id="section-videos">
+                        <div class="section-header-admin">
+                            <h3><i class="fas fa-video"></i> Gestion des Vidéos</h3>
+                            <button class="btn-admin-action" onclick="openVideoModal()">
+                                <i class="fas fa-plus"></i> Ajouter une vidéo
+                            </button>
+                        </div>
+                        
+                        <div class="youtube-config">
+                            <h4>Configuration YouTube</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>ID de la chaîne</label>
+                                    <input type="text" id="adminChannelId" value="">
+                                </div>
+                                <div class="form-group">
+                                    <label>Clé API</label>
+                                    <input type="text" id="adminApiKey" value="">
+                                </div>
+                            </div>
+                            <button class="btn-admin-action" onclick="saveYouTubeSettings()">
+                                <i class="fas fa-save"></i> Sauvegarder
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Messages -->
+                    <div class="admin-section" id="section-messages">
+                        <div class="section-header-admin">
+                            <h3><i class="fas fa-envelope"></i> Messages & Intentions de Prière</h3>
+                        </div>
+                        
+                        <div class="messages-list" id="messagesList">
+                            <!-- Chargé dynamiquement -->
+                        </div>
+                    </div>
+                    
+                    <!-- Section Abonnés -->
+                    <div class="admin-section" id="section-subscribers">
+                        <div class="section-header-admin">
+                            <h3><i class="fas fa-users"></i> Abonnés Newsletter</h3>
+                            <button class="btn-admin-action" onclick="exportSubscribers()">
+                                <i class="fas fa-download"></i> Exporter
+                            </button>
+                        </div>
+                        
+                        <div class="data-table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Email</th>
+                                        <th>Date d'inscription</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subscribersTable">
+                                    <!-- Chargé dynamiquement -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Paramètres -->
+                    <div class="admin-section" id="section-settings">
+                        <h3><i class="fas fa-cog"></i> Paramètres</h3>
+                        
+                        <div class="settings-grid">
+                            <div class="settings-card">
+                                <h4><i class="fas fa-church"></i> Informations de l'Église</h4>
+                                <div class="form-group">
+                                    <label>Nom</label>
+                                    <input type="text" id="settingChurchName" value="MGJ Secteur Quartier Mutoshi">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="settingEmail" value="quartiermutoshimgj@gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Téléphone</label>
+                                    <input type="tel" id="settingPhone" value="+243 97 51 11 541">
+                                </div>
+                                <div class="form-group">
+                                    <label>Adresse</label>
+                                    <input type="text" id="settingAddress" value="Kolwezi, RDC">
+                                </div>
+                                <button class="btn-admin-action" onclick="saveChurchSettings()">
+                                    <i class="fas fa-save"></i> Sauvegarder
+                                </button>
+                            </div>
+                            
+                            <div class="settings-card">
+                                <h4><i class="fas fa-key"></i> Sécurité</h4>
+                                <div class="form-group">
+                                    <label>Nouveau mot de passe</label>
+                                    <input type="password" id="newPassword" placeholder="••••••••">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirmer le mot de passe</label>
+                                    <input type="password" id="confirmPassword" placeholder="••••••••">
+                                </div>
+                                <button class="btn-admin-action" onclick="changePassword()">
+                                    <i class="fas fa-key"></i> Changer le mot de passe
+                                </button>
+                            </div>
+                            
+                            <div class="settings-card">
+                                <h4><i class="fas fa-bullseye"></i> Objectif de Donation</h4>
+                                <div class="form-group">
+                                    <label>Objectif mensuel ($)</label>
+                                    <input type="number" id="donationGoalAmount" value="1000">
+                                </div>
+                                <button class="btn-admin-action" onclick="saveDonationGoal()">
+                                    <i class="fas fa-save"></i> Sauvegarder
+                                </button>
+                            </div>
+                            
+                            <div class="settings-card">
+                                <h4><i class="fas fa-mobile-alt"></i> Numéros Mobile Money</h4>
+                                <div class="form-group">
+                                    <label>M-Pesa</label>
+                                    <input type="text" id="mpesaNumber" value="+243 97 51 11 541">
+                                </div>
+                                <div class="form-group">
+                                    <label>Airtel Money</label>
+                                    <input type="text" id="airtelNumber" value="+243 97 51 11 541">
+                                </div>
+                                <div class="form-group">
+                                    <label>Orange Money</label>
+                                    <input type="text" id="orangeNumber" value="+243 97 51 11 541">
+                                </div>
+                                <button class="btn-admin-action" onclick="saveMobileNumbers()">
+                                    <i class="fas fa-save"></i> Sauvegarder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Configuration YouTube -->
+    <div class="modal" id="configModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fab fa-youtube"></i> Configuration YouTube</h3>
+                <button class="modal-close" onclick="closeConfigModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>ID de la chaîne YouTube</label>
+                    <input type="text" id="channelIdInput" placeholder="Ex: UCxxxxxxxxxxxxx">
+                </div>
+                <div class="form-divider">OU</div>
+                <div class="form-group">
+                    <label>URL du Live YouTube</label>
+                    <input type="text" id="liveUrlInput" placeholder="Ex: https://www.youtube.com/watch?v=xxxxx">
+                </div>
+                <div class="form-group">
+                    <label>Clé API YouTube</label>
+                    <input type="text" id="apiKeyInput" placeholder="Votre clé API">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeConfigModal()">Annuler</button>
+                <button class="btn-primary" onclick="saveYouTubeConfig()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Video Player -->
+    <div class="modal video-modal" id="videoModal">
+        <div class="modal-content large">
+            <button class="modal-close" onclick="closeVideoModal()">&times;</button>
+            <div class="modal-video-container">
+                <div id="modalVideoPlayer"></div>
+            </div>
+            <div class="modal-video-info">
+                <h3 id="modalVideoTitle">Titre de la vidéo</h3>
+                <p id="modalVideoDescription">Description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Donation Success -->
+    <div class="modal" id="donationSuccessModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Merci pour votre don !</h3>
+            <p>Que Dieu vous bénisse abondamment pour votre générosité.</p>
+            <div class="donation-receipt">
+                <p><strong>Montant:</strong> <span id="receiptAmount">$0</span></p>
+                <p><strong>Référence:</strong> <span id="receiptRef">MGJ-000000</span></p>
+            </div>
+            <button class="btn-primary" onclick="closeDonationSuccess()">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
