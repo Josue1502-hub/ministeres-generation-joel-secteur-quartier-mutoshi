@@ -3170,3 +3170,416 @@ button {
         grid-template-columns: repeat(4, 1fr);
     }
 }
+/* ========================================
+   2. HEADER (MODIFICATIONS RESPONSIVES)
+   ======================================== */
+
+   .header {
+    background: rgba(22, 33, 62, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 12px 20px; /* Ajustement du padding */
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permet aux éléments de se répartir sur plusieurs lignes si nécessaire */
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav ul {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Permet de passer à une nouvelle ligne si l'espace est insuffisant */
+}
+
+.nav a {
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--primary-color);
+    background: rgba(233, 69, 96, 0.1);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Styles pour les boutons de recherche et d'administration */
+.btn-search,
+.btn-admin {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.btn-search:hover,
+.btn-admin:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--primary-color);
+}
+
+.btn-donate {
+    background: var(--success-color);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.btn-donate:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+.btn-live {
+    background: var(--primary-color);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    animation: pulse-btn 2s infinite;
+}
+
+.btn-live:hover {
+    transform: scale(1.05);
+}
+
+.menu-toggle {
+    display: none; /* Masqué par défaut, affiché sur mobile */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(22, 33, 62, 0.98);
+    padding: 20px;
+    transform: translateY(-150%);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.mobile-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.mobile-menu ul {
+    flex-direction: column;
+    gap: 0;
+}
+
+.mobile-menu li {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 15px 0;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   1. RESET & VARIABLES
+   ======================================== */
+
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #e94560;
+    --secondary-color: #0f3460;
+    --dark-bg: #1a1a2e;
+    --darker-bg: #16213e;
+    --text-light: #ffffff;
+    --text-gray: #b8b8b8;
+    --gradient: linear-gradient(135deg, #e94560, #0f3460);
+    --youtube-red: #ff0000;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: 70px; /* Ajustez cette valeur selon la hauteur du header */
+}
+/* ========================================
+   2. HEADER
+   ======================================== */
+
+.header {
+    background: rgba(22, 33, 62, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 12px 20px; /* Ajustement du padding */
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permet aux éléments de se répartir sur plusieurs lignes si nécessaire */
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav ul {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Permet de passer à une nouvelle ligne si l'espace est insuffisant */
+}
+
+.nav a {
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--primary-color);
+    background: rgba(233, 69, 96, 0.1);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Styles pour les boutons de recherche et d'administration */
+.btn-search,
+.btn-admin {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.btn-search:hover,
+.btn-admin:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--primary-color);
+}
+
+.btn-donate {
+    background: var(--success-color);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.btn-donate:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+.btn-live {
+    background: var(--primary-color);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    animation: pulse-btn 2s infinite;
+}
+
+.btn-live:hover {
+    transform: scale(1.05);
+}
+
+@keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.7); }
+    50% { box-shadow: 0 0 0 8px rgba(233, 69, 96, 0); }
+}
+
+.menu-toggle {
+    display: none; /* Masqué par défaut, affiché sur mobile */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed;
+    top: 60px; /* Ajustez la position pour qu'elle commence juste en dessous du header */
+    left: 0;
+    right: 0;
+    background: rgba(22, 33, 62, 0.98);
+    padding: 20px;
+    transform: translateY(-150%);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.mobile-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.mobile-menu ul {
+    flex-direction: column;
+    gap: 0;
+}
+
+.mobile-menu li {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 15px 0;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   19. HEADER RESPONSIVE
+   ======================================== */
+
+/* Pour les appareils mobiles (max-width: 768px) */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%; /* Prend toute la largeur pour le menu mobile */
+    }
+
+    .nav a {
+        width: 100%; /* Les liens prennent toute la largeur */
+        text-align: center; /* Centrer le texte */
+    }
+
+    .menu-toggle {
+        display: block; /* Afficher le menu toggle sur mobile */
+    }
+
+    .header-actions {
+        width: 100%; /* Prendre toute la largeur */
+        justify-content: space-between; /* Espacement entre les icônes */
+    }
+
+    .btn-search,
+    .btn-admin {
+        padding: 8px; /* Ajustement de padding pour mobile */
+    }
+}
+
+/* Pour les tablettes (min-width: 769px et max-width: 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .header .container {
+        padding: 12px 20px; /* Ajustement du padding */
+    }
+
+    .nav ul {
+        gap: 15px; /* Réduire l'écart entre les éléments */
+    }
+}
